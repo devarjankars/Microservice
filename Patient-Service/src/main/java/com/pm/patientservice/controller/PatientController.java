@@ -1,5 +1,6 @@
 package com.pm.patientservice.controller;
 
+
 import com.pm.patientservice.Client.BillingClient;
 import com.pm.patientservice.PatientDto.PatientRequestDto;
 import com.pm.patientservice.PatientDto.PatientResponseDto;
@@ -22,6 +23,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import io.grpc.Status;
+import io.grpc.StatusRuntimeException;
+import org.springframework.http.HttpStatus;
+
 
 @RestController
 @RequestMapping("/patients")
@@ -32,28 +37,27 @@ public class PatientController {
     private BillingClient billingClient;
 
 
-    public PatientController (PatientService patientService, BillingClient billingClient) {
-         this.billingClient = billingClient;
-         this.patientService = patientService;
+    public PatientController(PatientService patientService, BillingClient billingClient) {
+        this.billingClient = billingClient;
+        this.patientService = patientService;
     }
 
-     
 
     @GetMapping
     @Operation(summary = "Get all patients", description = "Retrieve a list of all patients")
-    public ResponseEntity<List<PatientResponseDto>> getPatient(){
-        List<PatientResponseDto> patients= patientService.getPatients();
+    public ResponseEntity<List<PatientResponseDto>> getPatient() {
+        List<PatientResponseDto> patients = patientService.getPatients();
         return ResponseEntity.ok().body(patients);
     }
 
 
     @PostMapping("/create")
     @Operation(summary = "Create a new patient", description = "Create a new patient with the provided details")
-    public ResponseEntity<PatientResponseDto>  createPatient(
-            @Validated({Default.class , CreatePatientValidation.class})
-            @RequestBody PatientRequestDto  patientRequestDto){
+    public ResponseEntity<PatientResponseDto> createPatient(
+            @Validated({Default.class, CreatePatientValidation.class})
+            @RequestBody PatientRequestDto patientRequestDto) {
 
-        PatientResponseDto  patientResponseDto= patientService.createPatient(patientRequestDto);
+        PatientResponseDto patientResponseDto = patientService.createPatient(patientRequestDto);
         return ResponseEntity.ok().body(patientResponseDto);
     }
 
@@ -70,14 +74,29 @@ public class PatientController {
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete a patient", description = "Delete an existing patient by ID")
-    public ResponseEntity<Void> deletePatient(@PathVariable  UUID id){
+    public ResponseEntity<Void> deletePatient(@PathVariable UUID id) {
 
-         patientService.deletePatient(id);
+        patientService.deletePatient(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/billing-demo/{patientId}")
     @Operation(summary = "Create billing account for a patient", description = "Create a billing account for a patient by ID")
-    public ResponseEntity<String> createBillingAccount(@PathVariable (name = "patientId") String patientId) {
-        return billingClient.createBillingAccount(patientId);
+    public ResponseEntity<String> createBillingAccount(@PathVariable(name = "patientId") String patientId) {
+        try{
+            return ResponseEntity.ok().body(billingClient.createBillingAccount(patientId));
+        } catch (StatusRuntimeException e) {
+            if(e.getStatus().getCode()==Status.Code.UNAVAILABLE) {
+                return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("Billing service unavailable");
+            }
+            if(e.getStatus().getCode()==Status.Code.DEADLINE_EXCEEDED) {
+                return ResponseEntity.status(HttpStatus.GATEWAY_TIMEOUT).body("Billing service request timed out");
+            }
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error creating billing account");
+        }
+    }
+
+
+
+
 }
