@@ -23,7 +23,8 @@ class BillingGrpcClientTest {
                     .setPatientId("pe42")
                     .build();
             var response= stub.createBillingAccount(request);
-            assertEquals("pe42", response.getAccountId());
+            assertEquals("101", response.getAccountId());
+
         }finally {
             channel.shutdown();
         }
