@@ -5,10 +5,12 @@ import billing.BillingServiceGrpc;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.ManagedChannel;
 import jakarta.annotation.PreDestroy;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import java.util.concurrent.TimeUnit;
 
+@Slf4j
 @Component
 public class BillingClient {
 
@@ -28,6 +30,8 @@ public class BillingClient {
                 .setPatientId(patientId)
                 .build();
         var response = Stub.withDeadlineAfter(5, TimeUnit.SECONDS).createBillingAccount(billingRequest);
+
+        log.warn("Billing account created for patientId: {} with accountId: {}", patientId, response.getAccountId());
         return response.getAccountId();
     }
     @PreDestroy
