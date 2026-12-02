@@ -1,5 +1,6 @@
 package com.pm.patientservice.controller;
 
+import com.pm.patientservice.Client.BillingClient;
 import com.pm.patientservice.PatientDto.PatientRequestDto;
 import com.pm.patientservice.PatientDto.PatientResponseDto;
 import com.pm.patientservice.PatientDto.dtoValidation.CreatePatientValidation;
@@ -28,10 +29,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 public class PatientController {
 
     private PatientService patientService;
+    private BillingClient billingClient;
 
 
-    public PatientController (PatientService patientService){
-        this.patientService= patientService;
+    public PatientController (PatientService patientService, BillingClient billingClient) {
+         this.billingClient = billingClient;
+         this.patientService = patientService;
     }
 
      
@@ -73,9 +76,8 @@ public class PatientController {
         return ResponseEntity.noContent().build();
     }
 
-
-
-
-
-
+    @GetMapping("/billing-demo/{patientId}")
+    @Operation(summary = "Create billing account for a patient", description = "Create a billing account for a patient by ID")
+    public ResponseEntity<String> createBillingAccount(@PathVariable (name = "patientId") String patientId) {
+        return billingClient.createBillingAccount(patientId);
 }
