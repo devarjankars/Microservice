@@ -1,3 +1,6 @@
+package com.pm.billing_service.grpc;
+
+
 import net.devh.boot.grpc.server.service.GrpcService;
 
 @GrpcService 
@@ -6,7 +9,7 @@ public class BillingGrpcService extends BillingServiceGrpc.BillingServiceImplBas
     // Implement your gRPC service methods here
 
     @Override
-    public void createBilling( BillingRequest  request, StreamObserver<BillingResponse> responseObserver){
+    public void createBillingAccount( BillingRequest  request, StreamObserver<BillingResponse> responseObserver){
 
 
         BillingResponse response =  BillingResponse.newBuilder()
