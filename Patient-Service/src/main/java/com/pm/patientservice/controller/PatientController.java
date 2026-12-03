@@ -82,9 +82,9 @@ public class PatientController {
 
     @GetMapping("/billing-demo/{patientId}")
     @Operation(summary = "Create billing account for a patient", description = "Create a billing account for a patient by ID")
-    public ResponseEntity<String> createBillingAccount(@PathVariable(name = "patientId") String patientId) {
+    public ResponseEntity<String> createBillingAccount(@PathVariable(name = "patientId") String patientId, @RequestHeader("Idempotency-key") String requestId) {
         try{
-            return ResponseEntity.ok().body(billingClient.createBillingAccount(patientId));
+            return ResponseEntity.ok().body(billingClient.createBillingAccount(patientId, requestId));
         } catch (StatusRuntimeException e) {
             if(e.getStatus().getCode()==Status.Code.UNAVAILABLE) {
                 return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("Billing service unavailable");

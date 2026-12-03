@@ -25,9 +25,10 @@ public class BillingClient {
            this.Stub=BillingServiceGrpc.newBlockingStub(channel);
 
        }
-    public String createBillingAccount(String patientId){
+    public String createBillingAccount(String patientId, String requestId){
         var billingRequest = BillingRequest.newBuilder()
                 .setPatientId(patientId)
+                .setRequestId(requestId)
                 .build();
         var response = Stub.withDeadlineAfter(5, TimeUnit.SECONDS).createBillingAccount(billingRequest);
 
