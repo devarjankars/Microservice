@@ -6,11 +6,12 @@ option java_package="billing";
 
 message BillingRequest{
   string  patientId=1;
+  string  requestId=2;
  
 }
 message BillingResponse{
   string accountId=1 ;
- 
+  string requestId=2;
 }
 
 

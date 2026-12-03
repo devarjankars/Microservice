@@ -11,8 +11,7 @@ import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import org.springframework.http.HttpStatus;
 
-@GrpcService 
-
+@GrpcService
 public class BillingGrpcService extends BillingServiceGrpc.BillingServiceImplBase {
     // Implement your gRPC service methods here
 
