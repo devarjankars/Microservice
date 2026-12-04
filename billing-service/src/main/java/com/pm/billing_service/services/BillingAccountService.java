@@ -1,9 +1,13 @@
+package com.pm.billing_service.services;
 
-package com.pm.billing_service.grpc;
-
+import com.pm.billing_service.repository.BillingAccountRepository
+import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.sterotype.Service;
+import com.pm.billing_service.model.BillingAccount;
+
+
 
 @Service
 public class BillingAccountService {
@@ -23,7 +27,7 @@ public class BillingAccountService {
             return accountId.toString();
         }
 
-        var existingAccount = billingAccountRepository.findById(requestId)
+        var existingAccount = billingAccountRepository.findByRequestId(requestId)
                 .orElseThrow(() -> new IllegalArgumentException("Account with requestId missing after conflict " + requestId));
 
 

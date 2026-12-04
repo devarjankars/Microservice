@@ -1,16 +1,17 @@
-package com.pm.billing_service.grpc.repository;
+package com.pm.billing_service.repository;
 
+import com.pm.billing_service.model.BillingAccount;
 import java.util.UUID;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+
 @Repository
+public interface BillingaccountRepository extends JpaRepository<BillingAccount, UUID> {
 
 
-public interface BillingaccountRepository extends JpaRepository<Billingaccount, UUID> {
-
-
-    Optional<Billingaccount> findById(UUID id);
+    Optional<BillingAccount> findByRequestId(UUID id);
 
     @Modifying
     @Query(value= """
