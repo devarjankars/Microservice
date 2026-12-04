@@ -1,5 +1,5 @@
 package com.pm.billing_service.model;
-java.util.UUID;
+import java.util.UUID;
 import  jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
