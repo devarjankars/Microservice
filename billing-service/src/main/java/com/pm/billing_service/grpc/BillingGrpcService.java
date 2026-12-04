@@ -13,7 +13,7 @@ import billing.BillingResponse;
 
 
 @GrpcService
-public class BillingGrpcService {
+public class BillingGrpcService extends BillingServiceGrpc.BillingServiceImplBase {
 
 
     private final BillingAccountService accountService;

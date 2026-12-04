@@ -5,13 +5,17 @@ import java.util.UUID;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import  org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 
 
 @Repository
-public interface BillingaccountRepository extends JpaRepository<BillingAccount, UUID> {
+public interface BillingAccountRepository extends JpaRepository<BillingAccount, UUID> {
 
 
-    Optional<BillingAccount> findByRequestId(UUID id);
+    Optional<BillingAccount> findByRequestId(String requestId);
 
     @Modifying
     @Query(value= """
@@ -19,7 +23,7 @@ public interface BillingaccountRepository extends JpaRepository<BillingAccount, 
              values(:accountId,:patientId,:requestId)
              ON CONFLICT (request_id) DO NOTHING
              """, nativeQuery = true)
-    int insertIfnew(@Param("accountId") UUID accountId,
-                    @Param("patientId") UUID patientId,
-                    @Param("requestId") UUID requestId);
+    int insertIfNew(@Param("accountId") UUID accountId,
+                    @Param("patientId") String patientId,
+                    @Param("requestId") String requestId);
 }
