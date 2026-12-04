@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 import jakarta.validation.groups.Default;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -28,6 +29,7 @@ import io.grpc.StatusRuntimeException;
 import org.springframework.http.HttpStatus;
 
 
+@Slf4j
 @RestController
 @RequestMapping("/patients")
 @Tag(name = "Patient Controller", description = "Controller for managing patients")
@@ -80,10 +82,11 @@ public class PatientController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/billing-demo/{patientId}")
+    @PostMapping("/billing-demo/{patientId}")
     @Operation(summary = "Create billing account for a patient", description = "Create a billing account for a patient by ID")
     public ResponseEntity<String> createBillingAccount(@PathVariable(name = "patientId") String patientId, @RequestHeader("Idempotency-key") String requestId) {
         try{
+            log.warn("Creating billing account for patientId: {} with requestId: {}", patientId, requestId);
             return ResponseEntity.ok().body(billingClient.createBillingAccount(patientId, requestId));
         } catch (StatusRuntimeException e) {
             if(e.getStatus().getCode()==Status.Code.UNAVAILABLE) {

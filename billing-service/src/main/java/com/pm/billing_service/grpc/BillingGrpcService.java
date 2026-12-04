@@ -27,7 +27,6 @@ public class BillingGrpcService extends BillingServiceGrpc.BillingServiceImplBas
     public void createBillingAccount(BillingRequest request, StreamObserver<BillingResponse> responseObserver) {
         String patintId = request.getPatientId();
         String requestId = request.getRequestId();
-
         if(patintId.isBlank() || requestId.isBlank()){
             responseObserver.onError(Status.INVALID_ARGUMENT
                     .withDescription("PatientId || RequestId must be provided.")

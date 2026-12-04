@@ -3,7 +3,7 @@ package com.pm.billing_service.services;
 import com.pm.billing_service.repository.BillingAccountRepository;
 import java.util.UUID;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.sterotype.Service;
+import org.springframework.stereotype.Service;
 import com.pm.billing_service.model.BillingAccount;
 
 

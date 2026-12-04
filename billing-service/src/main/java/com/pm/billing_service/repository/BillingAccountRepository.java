@@ -19,7 +19,7 @@ public interface BillingAccountRepository extends JpaRepository<BillingAccount, 
 
     @Modifying
     @Query(value= """
-             Insert into public.billings_accounts (account_id,patient_id,request_id)  
+             Insert into public.billing_accounts (account_id,patient_id,request_id)  
              values(:accountId,:patientId,:requestId)
              ON CONFLICT (request_id) DO NOTHING
              """, nativeQuery = true)
